@@ -38,24 +38,17 @@ public class ClickGuiScreen extends Screen {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         layout();
 
-        // лёгкое затемнение фона
         ctx.fill(0, 0, this.width, this.height, 0x55000000);
 
         int x = startX;
         for (String title : TITLES) {
-            // тело панели
             ctx.fill(x, startY, x + panelW, startY + panelH, 0xCC0C0C16);
-            // шапка
             ctx.fill(x, startY, x + panelW, startY + headerH, 0xCC141426);
-            // заголовок
-            ctx.drawTextWithShadow(textRenderer, Text.literal(title), x + 10, startY + 10, 0xFFFFFF, true);
-            // тонкая рамка снизу шапки
+            ctx.drawTextWithShadow(textRenderer, Text.literal(title), x + 10, startY + 10, 0xFFFFFF);
             ctx.fill(x, startY + headerH, x + panelW, startY + headerH + 1, 0xFF2A2A44);
-
             x += panelW + gap;
         }
 
-        // строка поиска внизу по центру
         int searchW = 260;
         int searchH = 20;
         int searchX = (this.width - searchW) / 2;
@@ -63,6 +56,6 @@ public class ClickGuiScreen extends Screen {
         ctx.fill(searchX, searchY, searchX + searchW, searchY + searchH, 0xCC0C0C16);
         ctx.fill(searchX, searchY, searchX + searchW, searchY + 1, 0xFF2A2A44);
         ctx.fill(searchX, searchY + searchH - 1, searchX + searchW, searchY + searchH, 0xFF2A2A44);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("Поиск по модулям"), searchX + 10, searchY + 6, 0x777788, false);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("Поиск по модулям"), searchX + 10, searchY + 6, 0x777788);
     }
 }
