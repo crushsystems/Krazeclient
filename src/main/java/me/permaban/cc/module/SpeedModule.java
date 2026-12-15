@@ -9,7 +9,7 @@ public class SpeedModule extends Module {
     @Override
     protected void onEnable() {
         if (mc.player != null) {
-            EntityAttributeInstance a = mc.player.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+            EntityAttributeInstance a = mc.player.getAttributeInstance(EntityAttributes.MOVEMENT_SPEED);
             if (a != null) a.setBaseValue(0.25);
         }
     }
@@ -17,7 +17,7 @@ public class SpeedModule extends Module {
     @Override
     protected void onDisable() {
         if (mc.player != null) {
-            EntityAttributeInstance a = mc.player.getAttributeInstance(EntityAttributes.GENERIC_MOVEMENT_SPEED);
+            EntityAttributeInstance a = mc.player.getAttributeInstance(EntityAttributes.MOVEMENT_SPEED);
             if (a != null) a.setBaseValue(0.1);
         }
     }
