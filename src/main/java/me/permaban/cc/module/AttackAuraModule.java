@@ -8,20 +8,18 @@ import net.minecraft.util.Hand;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 
-import java.util.Comparator;
 import java.util.Random;
 
 public class AttackAuraModule extends Module {
 
-    // === НАСТРОЙКИ ===
-    public float range = 3.0f;              // до 6 (выше 3.01 Grim режет)
-    public float rotationSpeed = 1.0f;       // 0.1 - 1.0, сила доводки
+    public float range = 3.0f;
+    public float rotationSpeed = 1.0f;
     public SortMode sortMode = SortMode.ALL;
     public boolean silentRotations = true;
-    public boolean critsOnly = false;        // бить только критами
-    public boolean smartCrits = true;        // ждать крит-условия
-    public boolean tpSync = true;            // синхрон с пакетом позиции
-    public boolean randomization = true;     // рандом CPS/угла
+    public boolean critsOnly = false;
+    public boolean smartCrits = true;
+    public boolean tpSync = true;
+    public boolean randomization = true;
     public float minCps = 8f;
     public float maxCps = 12f;
     public boolean throughWalls = false;
@@ -141,14 +139,12 @@ public class AttackAuraModule extends Module {
             pitch += (random.nextFloat() - 0.5f) * 0.3f;
         }
 
-        // пакет ротации на цель
         mc.player.networkHandler.sendPacket(
-                new PlayerMoveC2SPacket.LookAndOnGround(yaw, pitch, mc.player.isOnGround())
+                new PlayerMoveC2SPacket.LookAndOnGround(yaw, pitch, mc.player.isOnGround(), mc.player.horizontalCollision)
         );
 
-        // возврат реального угла после удара
         mc.player.networkHandler.sendPacket(
-                new PlayerMoveC2SPacket.LookAndOnGround(curYaw, curPitch, mc.player.isOnGround())
+                new PlayerMoveC2SPacket.LookAndOnGround(curYaw, curPitch, mc.player.isOnGround(), mc.player.horizontalCollision)
         );
     }
 }
