@@ -21,7 +21,7 @@ public class KrazeClient implements ClientModInitializer {
                 "key.krazeclient.clickgui",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                KeyBinding.Category.MISC
+                "category.krazeclient"
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
