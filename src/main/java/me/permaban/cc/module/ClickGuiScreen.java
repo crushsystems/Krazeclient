@@ -38,24 +38,31 @@ public class ClickGuiScreen extends Screen {
     public void render(DrawContext ctx, int mouseX, int mouseY, float delta) {
         layout();
 
-        ctx.fill(0, 0, this.width, this.height, 0x55000000);
+        // затемнение
+        ctx.fill(0, 0, this.width, this.height, 0x80000000);
 
         int x = startX;
         for (String title : TITLES) {
-            ctx.fill(x, startY, x + panelW, startY + panelH, 0xCC0C0C16);
-            ctx.fill(x, startY, x + panelW, startY + headerH, 0xCC141426);
-            ctx.drawTextWithShadow(textRenderer, Text.literal(title), x + 10, startY + 10, 0xFFFFFF);
-            ctx.fill(x, startY + headerH, x + panelW, startY + headerH + 1, 0xFF2A2A44);
+            // тело панели
+            ctx.fill(x, startY, x + panelW, startY + panelH, 0xFF12121C);
+            // шапка
+            ctx.fill(x, startY, x + panelW, startY + headerH, 0xFF1C1C2E);
+            // разделитель под шапкой
+            ctx.fill(x, startY + headerH, x + panelW, startY + headerH + 1, 0xFF3A3A5A);
+            // заголовок (белый, с тенью)
+            ctx.drawTextWithShadow(textRenderer, Text.literal(title), x + 10, startY + 10, 0xFFFFFFFF);
+
             x += panelW + gap;
         }
 
+        // строка поиска внизу
         int searchW = 260;
         int searchH = 20;
         int searchX = (this.width - searchW) / 2;
         int searchY = this.height - 40;
-        ctx.fill(searchX, searchY, searchX + searchW, searchY + searchH, 0xCC0C0C16);
-        ctx.fill(searchX, searchY, searchX + searchW, searchY + 1, 0xFF2A2A44);
-        ctx.fill(searchX, searchY + searchH - 1, searchX + searchW, searchY + searchH, 0xFF2A2A44);
-        ctx.drawTextWithShadow(textRenderer, Text.literal("Поиск по модулям"), searchX + 10, searchY + 6, 0x777788);
+        ctx.fill(searchX, searchY, searchX + searchW, searchY + searchH, 0xFF12121C);
+        ctx.fill(searchX, searchY, searchX + searchW, searchY + 1, 0xFF3A3A5A);
+        ctx.fill(searchX, searchY + searchH - 1, searchX + searchW, searchY + searchH, 0xFF3A3A5A);
+        ctx.drawTextWithShadow(textRenderer, Text.literal("Поиск по модулям"), searchX + 10, searchY + 6, 0xFF8888AA);
     }
 }
