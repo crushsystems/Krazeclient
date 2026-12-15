@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "id": "cheatclient",
   "version": "${version}",
-  "name": "CheatClient",
+  "name": "Krazeclient",
   "environment": "client",
   "entrypoints": {
-    "client": ["me.permaban.cc.CheatClient"]
+    "client": ["me.permaban.cc.KrazeClient"]
   },
   "depends": {
     "fabricloader": ">=0.18.0",
